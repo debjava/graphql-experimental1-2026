@@ -1,0 +1,50 @@
+type Developer {
+    id: ID!
+    firstName: String
+    lastName: String
+    age: Int
+    salary: Int
+}
+
+type SecurityOfficer {
+    id: ID!
+    firstName: String
+    lastName: String
+    age: Int
+    salary: Int
+    location: String
+    city: String
+}
+
+type Employee {
+    id: ID!
+    firstName: String
+    lastName: String
+    email: String
+}
+
+type Department {
+    id: ID!
+    name: String
+    location: String
+}
+
+type Project {
+    id: ID!
+    name: String
+    description: String
+}
+
+type Query {
+    getDeveloperById(id: ID!): Developer
+    getSecurityOfficeByName(name: String!): SecurityOfficer
+    getEmployeeById(id: ID!): Employee
+    getDepartmentById(id: ID!): Department
+    getProjectById(projectId: ID!): Project
+}
+
+type Mutation {
+    createEmployee(id: ID!, firstName: String, lastName: String, email: String): Employee
+    createDepartment(id: ID!, name: String, location: String): Department
+    createProject(projectId: ID!, name: String, description: String): Project
+}
