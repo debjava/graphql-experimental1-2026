@@ -1,17 +1,21 @@
 package com.ddlab.rnd.controller;
 
-import com.ddlab.rnd.model.Department;
-import com.ddlab.rnd.model.Developer;
-import com.ddlab.rnd.model.Employee;
-import com.ddlab.rnd.model.Project;
-import com.ddlab.rnd.model.SecurityOfficer;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
+import org.springframework.graphql.data.method.annotation.SchemaMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.ddlab.rnd.model.Department;
+import com.ddlab.rnd.model.DepartmentXt;
+import com.ddlab.rnd.model.Developer;
+import com.ddlab.rnd.model.Employee;
+import com.ddlab.rnd.model.EmployeeXt;
+import com.ddlab.rnd.model.Project;
+import com.ddlab.rnd.model.SecurityOfficer;
+
 @RestController
-public class SampleController {
+public class SampleGraphQlController {
 
 	@QueryMapping
 	public Developer getDeveloperById(@Argument("id") int id) {
@@ -35,9 +39,31 @@ public class SampleController {
 	public Department getDepartmentById(@Argument("id") long id) {
 		return new Department(id, "Engineering", "Bangalore");
 	}
+	
+	@QueryMapping
+	public EmployeeXt getEmployeeById1(@Argument("id") long id) {
+		return new EmployeeXt(id, "Jane", "Doe", "jane.doe@example.com",10l);
+	}
+	
+	@QueryMapping
+	public DepartmentXt getDepartmentById1(@Argument("id") long id) {
+		return new DepartmentXt(id, "Engineering", "Bangalore", 2001l);
+	}
 
 	@QueryMapping
 	public Project getProjectById(@Argument("projectId") long projectId) {
+		return new Project(projectId, "GraphQL Platform", "GraphQL API modernization project");
+	}
+
+	@SchemaMapping(typeName = "EmployeeXt", field = "department")
+	public DepartmentXt getDepartment(EmployeeXt employee) {
+		long departmentId = employee.getDepartmentId();
+		return new DepartmentXt(departmentId, "Engineering", "Bangalore", 2001L);
+	}
+
+	@SchemaMapping(typeName = "DepartmentXt", field = "project")
+	public Project getProject(DepartmentXt department) {
+		long projectId = department.getProjectId();
 		return new Project(projectId, "GraphQL Platform", "GraphQL API modernization project");
 	}
 

@@ -23,10 +23,27 @@ type Employee {
     email: String
 }
 
+type EmployeeXt {
+    id: ID!
+    firstName: String
+    lastName: String
+    email: String
+    departmentId: ID
+    department: DepartmentXt
+}
+
 type Department {
     id: ID!
     name: String
     location: String
+}
+
+type DepartmentXt {
+    id: ID!
+    name: String
+    location: String
+    projectId: ID
+    project: Project
 }
 
 type Project {
@@ -39,7 +56,9 @@ type Query {
     getDeveloperById(id: ID!): Developer
     getSecurityOfficeByName(name: String!): SecurityOfficer
     getEmployeeById(id: ID!): Employee
+    getEmployeeById1(id: ID!): EmployeeXt
     getDepartmentById(id: ID!): Department
+    getDepartmentById1(id: ID!): DepartmentXt
     getProjectById(projectId: ID!): Project
 }
 

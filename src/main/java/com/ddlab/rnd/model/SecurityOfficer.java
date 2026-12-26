@@ -1,8 +1,10 @@
 package com.ddlab.rnd.model;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 @Data
+@EqualsAndHashCode(callSuper = false)
 public class SecurityOfficer extends Developer {
     private String city;
     private String location;
